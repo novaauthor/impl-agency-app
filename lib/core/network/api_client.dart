@@ -19,8 +19,19 @@ class ApiClient {
       body: jsonEncode(body ?? {}),
     );
 
-    if (response.statusCode >= 200 && response.statusCode < 300) {
+    if ((response.statusCode >= 200 && response.statusCode < 300)) {
       return jsonDecode(response.body);
+    } else if (response.body.isNotEmpty) {
+      try {
+        return jsonDecode(response.body) as Map<String, dynamic>;
+      } catch (_) {
+        // If it's not JSON (like HTML error), wrap in a map
+        return {
+          'error': 'Invalid JSON response',
+          'statusCode': response.statusCode,
+          'body': response.body,
+        };
+      }
     } else {
       throw Exception('POST ${url.path} failed (${response.statusCode}): ${response.body}');
     }

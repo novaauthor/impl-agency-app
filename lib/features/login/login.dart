@@ -189,6 +189,7 @@ class _LoginState extends State<Login> {
                                 usernameController.text.trim(),
                                 passwordController.text.trim(),
                               );
+                              print(success);
                               if (success && context.mounted) {
                                 context.go('/home');
                               }

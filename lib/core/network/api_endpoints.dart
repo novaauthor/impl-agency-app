@@ -1,5 +1,7 @@
+import '../../config/app_config.dart';
+
 class ApiEndpoints {
-  static const String baseUrl = "https://api.your-domain.com";
-  static const String login = "/auth/login";
+  static const String baseUrl = AppConfig.baseUrl;
+  static const String login = "/rpc/login/identity/check";
   static const String profile = "/user/profile";
 }

@@ -18,7 +18,7 @@ final Map<String, dynamic> loginValidationConfig = {
   },
   "password": {
     "required": true,
-    "minLength": 6,
+    "minLength": 3,
     "maxLength": 20,
     "errorMessages": {
       "required": "Please enter your password",
